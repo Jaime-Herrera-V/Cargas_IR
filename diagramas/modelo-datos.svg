@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="570" viewBox="0 0 1200 570">
+  <rect width="1200" height="570" fill="white"/>
+  <text x="600" y="48" text-anchor="middle" font-family="Arial" font-size="27" fill="#17365d">Modelo físico local simplificado</text>
+  <g font-family="Arial" fill="#17365d" stroke="#24608a" stroke-width="2">
+    <rect x="35" y="105" width="330" height="185" rx="8" fill="#eaf2f9"/>
+    <rect x="435" y="105" width="330" height="185" rx="8" fill="#eaf2f9"/>
+    <rect x="835" y="105" width="330" height="185" rx="8" fill="#eaf2f9"/>
+    <rect x="435" y="365" width="330" height="130" rx="8" fill="#fff6d6"/>
+  </g>
+  <g font-family="Arial" font-size="17" fill="#17365d">
+    <text x="55" y="140" font-weight="bold">demo_source_rows</text><text x="55" y="174">PK: parámetros + servicio</text><text x="55" y="202">estado, resolución, cantidad</text><text x="55" y="230">264 filas de demostración</text>
+    <text x="455" y="140" font-weight="bold">local_service_rows</text><text x="455" y="174">PK: run_id + row_number</text><text x="455" y="202">parámetros + campos agregados</text><text x="455" y="230">origen de la ejecución</text>
+    <text x="855" y="140" font-weight="bold">local_management_rows</text><text x="855" y="174">PK: run_id + row_number</text><text x="855" y="202">parámetros + campos agregados</text><text x="855" y="230">destino de la ejecución</text>
+    <text x="455" y="400" font-weight="bold">sandbox_runs</text><text x="455" y="434">PK: id · estado · informe JSON · Excel</text><text x="455" y="461">run_id referencia lógica a id</text>
+  </g>
+  <g stroke="#526174" stroke-width="3" fill="none"><path d="M365 195 H435"/><path d="M765 195 H835"/><path d="M600 290 V365"/></g>
+  <text x="600" y="535" text-anchor="middle" font-family="Arial" font-size="17" fill="#555">Las relaciones mostradas son lógicas; no existen claves foráneas declaradas.</text>
+</svg>

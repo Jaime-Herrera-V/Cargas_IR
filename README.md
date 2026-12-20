@@ -37,3 +37,13 @@ Las pruebas usan SQLite temporal:
 
 Esta versión pública excluye integración y estructuras internas de sistemas
 externos; no constituye una implementación productiva.
+
+## Documentación
+
+- [Diagrama de arquitectura](diagramas/arquitectura.svg)
+- [Modelo de datos local](diagramas/modelo-datos.svg)
+- [Manual de usuario](documentacion/manual-usuario.docx)
+- [Informe ejecutivo](documentacion/informe-ejecutivo.docx)
+- [Plan y resultados de pruebas](documentacion/plan-pruebas.md)
+- [Plantilla de sesión con usuario](documentacion/registro-prueba-usuario.docx)
+- [API local](documentacion/api.md)
