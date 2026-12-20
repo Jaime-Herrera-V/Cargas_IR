@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cargas IR | Ambiente de pruebas local</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/sandbox.js" defer></script>
+</head>
+<body>
+<main>
+  <header><span>Cargas IR · Entorno aislado</span><h1>Ambiente de pruebas local</h1>
+    <p>Flujo con filas sintéticas persistidas en SQLite local, seguimiento de JOBs locales y Excel de prueba.</p></header>
+  <aside class="notice"><strong>SOLO PRUEBAS — SIN ORACLE</strong>
+    <p>No conecta a MINSAL, no usa VPN ni credenciales y no ejecuta las plantillas SQL Oracle.
+      Los datos son sintéticos y los servicios y JOBs pertenecen al entorno de pruebas local. El flujo general
+      transfiere filas agregadas entre tablas SQLite locales.
+      No enviar el Excel al cliente.</p></aside>
+  <section>
+    <h2>1. Configuración de la prueba</h2>
+    <form id="test-form">
+      <div class="grid">
+        <label>Ley<select id="law" required>
+          <option value="">Seleccione una ley</option>
+          <option value="20921">20.921 — Estatutos</option>
+          <option value="20986">20.986 — Leyes médicas</option>
+        </select></label>
+        <label>Proceso<select id="process" required><option value="">Seleccione un proceso</option></select></label>
+        <label>Fase<select id="phase" required><option value="">Seleccione una fase</option>
+          <option value="1">I</option><option value="2">II</option>
+          <option value="3">III</option><option value="4">IV</option>
+        </select></label>
+        <label>Año de postulación<input id="application_year" type="number" min="1900" max="9999" step="1" required></label>
+        <label>Año de carga<input id="load_year" type="number" min="1900" max="9999" step="1" required></label>
+        <label>Mes de carga<select id="load_month" required><option value="">Seleccione un mes</option></select></label>
+        <label>Fecha de proceso<input id="process_date" type="date" required></label>
+        <label>Escenario<select id="scenario" required><option value="">Seleccione un escenario</option></select></label>
+      </div>
+      <p class="hint">La fecha es explícita y puede diferir del período. No se asignan parámetros de carga por defecto.</p>
+      <button id="review-button" type="submit" disabled>Revisar prueba</button>
+    </form>
+  </section>
+  <section id="review" hidden>
+    <h2>2. Confirmación</h2><dl id="summary"></dl>
+    <p>Se recorrerán automáticamente Servicios → Gestión → resultados → Excel,
+      únicamente cuando la etapa local anterior tenga evidencia de éxito.
+      Médicas III/IV incluye primero la actualización local de estados.</p>
+    <button id="start" type="button">Confirmar e iniciar prueba local</button>
+  </section>
+  <p id="message" role="status" aria-live="polite"></p>
+  <section id="run-panel" hidden>
+    <h2>Seguimiento de prueba</h2>
+    <p id="run-title"></p><p id="run-status" role="status" aria-live="polite"></p>
+    <p class="hint">Estados del ejecutor local; no son observaciones Oracle ni estimaciones de una carga real.</p>
+    <p id="local-database-counts" hidden></p>
+    <div id="coverage-panel" hidden>
+      <h3>Cobertura de servicios locales</h3>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Servicio local</th><th>Estado</th><th>Evidencia local</th></tr></thead>
+        <tbody id="coverage"></tbody>
+      </table></div>
+    </div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Servicio local</th><th>Etapa</th><th>Estado</th><th>Evidencia local</th></tr></thead>
+      <tbody id="jobs"></tbody>
+    </table></div>
+    <h3>Bitácora</h3><ol id="events"></ol>
+    <div id="results-panel" hidden>
+      <h3>Resultados locales</h3>
+      <div class="table-scroll"><table><thead id="result-head"></thead><tbody id="results"></tbody></table></div>
+      <p id="total"></p>
+    </div>
+    <a id="excel" hidden>Descargar Excel LOCAL</a>
+    <button id="retry" type="button" hidden>Reintentar solo el Excel</button>
+    <button id="verify-destination" type="button" hidden>Consultar destino LOCAL</button>
+  </section>
+  <section><h2>Historial aislado de pruebas</h2>
+    <p>Últimas 50 pruebas. Abrir una ejecución no la repite. Las pruebas interrumpidas no se reanudan solas.</p>
+    <ul id="test-history"></ul>
+  </section>
+</main>
+</body>
+</html>
